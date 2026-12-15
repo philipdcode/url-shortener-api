@@ -18,9 +18,13 @@ const register = (name, email) =>
   request(app).post('/api/auth/register').send({ name, email, password: 'Passw0rd123' });
 
 beforeAll(async () => {
-  // A temporary database that is thrown away after the tests
-  mongo = await MongoMemoryServer.create({ binary: { version: '7.0.14' } });
-  await mongoose.connect(mongo.getUri());
+  // Use a dedicated test database when provided; otherwise create an ephemeral database.
+  if (process.env.MONGO_TEST_URI) {
+    await mongoose.connect(process.env.MONGO_TEST_URI);
+  } else {
+    mongo = await MongoMemoryServer.create({ binary: { version: '7.0.14' } });
+    await mongoose.connect(mongo.getUri());
+  }
 }, 600000); // the first run downloads MongoDB, which can take a while
 
 afterAll(async () => {
