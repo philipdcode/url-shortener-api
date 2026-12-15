@@ -138,4 +138,4 @@ The tests start a temporary in-memory MongoDB. The first run downloads a MongoDB
 
 GitHub repository: https://github.com/philipdcode/url-shortener-api
 
-Deployed API URL: _add your Render URL after deployment_
+Deployed API URL: https://url-shortener-api-7f83.onrender.com
