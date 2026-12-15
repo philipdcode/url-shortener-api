@@ -136,4 +136,6 @@ The tests start a temporary in-memory MongoDB. The first run downloads a MongoDB
 4. Add the environment variables: `NODE_ENV=production`, `MONGO_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN=1d`, and `BASE_URL` set to your Render URL.
 5. Open `<your-url>/health` and `<your-url>/api-docs` to check it works.
 
-Deployed API URL: _add your link here_
+GitHub repository: https://github.com/philipdcode/url-shortener-api
+
+Deployed API URL: _add your Render URL after deployment_
