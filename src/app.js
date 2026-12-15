@@ -1,4 +1,5 @@
 const express = require('express');
+const path = require('path');
 const helmet = require('helmet');
 const cors = require('cors');
 const swaggerUi = require('swagger-ui-express');
@@ -22,9 +23,7 @@ app.use(helmet()); // security headers
 app.use(cors()); // allow other websites/apps to call the API
 app.use(express.json({ limit: '10kb' })); // read JSON request bodies
 
-app.get('/', (req, res) =>
-  respond(res, 200, 'URL Shortener API is running', { docs: `${env.baseUrl}/api-docs` })
-);
+app.use(express.static(path.join(__dirname, '../public')));
 app.get('/health', (req, res) => respond(res, 200, 'OK'));
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 

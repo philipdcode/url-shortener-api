@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Shortener</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section id="auth-view" class="card auth-card">
+        <div class="brand">
+          <span class="brand-mark">S</span>
+          <span>Shortlink</span>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button id="login-tab" class="tab active" type="button">Sign in</button>
+          <button id="register-tab" class="tab" type="button">Sign up</button>
+        </div>
+
+        <form id="auth-form">
+          <div id="name-field" class="field hidden">
+            <label for="name">Name</label>
+            <input id="name" name="name" autocomplete="name" minlength="2" maxlength="60">
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="72" required>
+          </div>
+          <p id="auth-message" class="message" role="alert"></p>
+          <button id="auth-submit" class="primary" type="submit">Sign in</button>
+        </form>
+      </section>
+
+      <section id="app-view" class="app hidden">
+        <header class="app-header">
+          <div class="brand">
+            <span class="brand-mark">S</span>
+            <span>Shortlink</span>
+          </div>
+          <div class="profile">
+            <span id="profile-name"></span>
+            <button id="logout-button" class="text-button" type="button">Sign out</button>
+          </div>
+        </header>
+
+        <section class="card creator">
+          <div>
+            <p class="eyebrow">Create a link</p>
+            <h1>Shorten a long URL</h1>
+          </div>
+          <form id="create-form" class="create-form">
+            <div class="field long-url-field">
+              <label for="original-url">Destination URL</label>
+              <input id="original-url" type="url" placeholder="https://example.com/page" required>
+            </div>
+            <div class="field">
+              <label for="custom-code">Custom code <span>(optional)</span></label>
+              <input id="custom-code" pattern="[A-Za-z0-9_-]{4,20}" placeholder="my-link">
+            </div>
+            <button class="primary" type="submit">Shorten URL</button>
+          </form>
+          <p id="create-message" class="message" role="alert"></p>
+        </section>
+
+        <section class="card links-card">
+          <div class="links-heading">
+            <div>
+              <p class="eyebrow">My links</p>
+              <h2>All short URLs</h2>
+            </div>
+            <button id="refresh-button" class="secondary" type="button">Refresh</button>
+          </div>
+          <div id="links-list" class="links-list"></div>
+        </section>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

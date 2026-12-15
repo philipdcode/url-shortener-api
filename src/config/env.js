@@ -9,7 +9,11 @@ const env = {
   jwtSecret: process.env.JWT_SECRET,
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '1d',
   // The public address of this API, used to build short links
-  baseUrl: (process.env.BASE_URL || `http://localhost:${port}`).replace(/\/+$/, ''),
+  baseUrl: (
+    (process.env.NODE_ENV === 'production' && process.env.RENDER_EXTERNAL_URL) ||
+    process.env.BASE_URL ||
+    `http://localhost:${port}`
+  ).replace(/\/+$/, ''),
 };
 
 // Stop early with a clear message if a required setting is missing
